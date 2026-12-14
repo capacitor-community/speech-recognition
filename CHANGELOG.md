@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [9.0.0](https://github.com/capacitor-community/speech-recognition/compare/v8.0.0...v9.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* update to Capacitor 9 ([#135](https://github.com/capacitor-community/speech-recognition/issues/135))
+
+### Features
+
+* update to Capacitor 9 ([#135](https://github.com/capacitor-community/speech-recognition/issues/135)) ([283769b](https://github.com/capacitor-community/speech-recognition/commit/283769b6816eac99f3d50c6054b0f5ead024a79d))
+
+
+### Bug Fixes
+
+* **ios:** prevent a crash when starting a recognition ([#105](https://github.com/capacitor-community/speech-recognition/issues/105)) ([a09dfcd](https://github.com/capacitor-community/speech-recognition/commit/a09dfcd8e24290bd83f1736ef80d9a15dc45bac6))
+
 ## [8.0.0](https://github.com/capacitor-community/speech-recognition/compare/v7.0.1...v8.0.0) (2026-12-01)
 
 
