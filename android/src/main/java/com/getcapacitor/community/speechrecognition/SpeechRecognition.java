@@ -86,11 +86,7 @@ public class SpeechRecognition extends Plugin implements Constants {
 
     @PluginMethod
     public void stop(final PluginCall call) {
-        try {
-            stopListening();
-        } catch (Exception ex) {
-            call.reject(ex.getLocalizedMessage());
-        }
+        stopListening(call);
     }
 
     @PluginMethod
@@ -207,7 +203,7 @@ public class SpeechRecognition extends Plugin implements Constants {
         }
     }
 
-    private void stopListening() {
+    private void stopListening(final PluginCall call) {
         bridge
             .getWebView()
             .post(() -> {
@@ -217,8 +213,14 @@ public class SpeechRecognition extends Plugin implements Constants {
                         speechRecognizer.stopListening();
                         SpeechRecognition.this.listening(false);
                     }
+                    if (call != null) {
+                        call.resolve();
+                    }
                 } catch (Exception ex) {
-                    throw ex;
+                    if (call == null) {
+                        throw ex;
+                    }
+                    call.reject(ex.getLocalizedMessage());
                 } finally {
                     SpeechRecognition.this.lock.unlock();
                 }
@@ -280,7 +282,7 @@ public class SpeechRecognition extends Plugin implements Constants {
 
         @Override
         public void onError(int error) {
-            SpeechRecognition.this.stopListening();
+            SpeechRecognition.this.stopListening(null);
             String errorMssg = getErrorText(error);
 
             if (this.call != null) {
